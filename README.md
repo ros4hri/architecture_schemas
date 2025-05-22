@@ -1,7 +1,6 @@
 PAL Software Architecture schemas
 =================================
 
-
 This package contains the JSON schemas used to specify PAL software components.
 
 The terminology for components (*tasks*, *skills*, *functions*) is based on the

@@ -2,6 +2,11 @@
 Changelog for package architecture_schema
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* minor cosmetic
+* Contributors: Séverin Lemaignan
+
 0.3.0 (2025-02-13)
 ------------------
 * update manifest to cover visual programming needs

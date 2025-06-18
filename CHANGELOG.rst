@@ -2,8 +2,8 @@
 Changelog for package architecture_schema
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.5.0 (2025-06-18)
+------------------
 * update list of functional domains to match current list at PAL
 * Contributors: Séverin Lemaignan
 

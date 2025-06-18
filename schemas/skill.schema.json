@@ -74,10 +74,16 @@
             "items": {
                 "type": "string",
                 "enum": [
-                    "management",
-                    "manipulation",
-                    "navigation",
+                    "awareness",
                     "communication",
+                    "interaction",
+                    "low-level",
+                    "manipulation",
+                    "management",
+                    "motion",
+                    "navigation",
+                    "reasoning",
+                    "UI",
                     "external_bridge",
                     "other"
                 ]

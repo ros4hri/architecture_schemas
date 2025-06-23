@@ -2,8 +2,8 @@
 Changelog for package architecture_schema
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.6.0 (2025-06-23)
+------------------
 * specify separately in/out/feedback parameters
 * Contributors: Séverin Lemaignan
 

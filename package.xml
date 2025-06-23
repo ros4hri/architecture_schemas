@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>architecture_schemas</name>
-  <version>0.5.0</version>
+  <version>0.6.0</version>
   <description>JSON schemas for PAL software components</description>
 
   <maintainer email="severin.lemaignan@pal-robotics.com">Séverin Lemaignan</maintainer>

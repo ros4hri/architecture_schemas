@@ -1,5 +1,28 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "parameter": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "The name of the parameter",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "The type of the parameter (eg. string, int, boolean)",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "A human-readable description of the parameter",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "type"
+            ]
+        }
+    },
     "$id": "https://www.pal-robotics.com/skill.schema.json",
     "title": "Skill",
     "description": "A ROS 2 skill, compatible with the PAL Robotics software architecture",
@@ -33,23 +56,27 @@
         },
         "parameters": {
             "description": "The parameters requires to invoke the ROS action/service/topic",
-            "type": "array",
-            "items": {
-                "type": "object",
-                "items": {
-                    "properties": {
-                        "name": {
-                            "description": "The name of the parameter",
-                            "type": "string"
-                        },
-                        "type": {
-                            "description": "The ROS 2 type of the parameter (eg. std_msgs/String)",
-                            "type": "string"
-                        },
-                        "description": {
-                            "description": "A human-readable description of the parameter",
-                            "type": "string"
-                        }
+            "type": "object",
+            "properties": {
+                "in": {
+                    "description": "Input parameters for the skill, if any",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/parameter"
+                    }
+                },
+                "out": {
+                    "description": "Output fields of the skill, if any",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/parameter"
+                    }
+                },
+                "feedback": {
+                    "description": "Feedback fields of the skill, if any",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/parameter"
                     }
                 }
             }

@@ -2,6 +2,11 @@
 Changelog for package architecture_schema
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* specify separately in/out/feedback parameters
+* Contributors: Séverin Lemaignan
+
 0.5.0 (2025-06-18)
 ------------------
 * update list of functional domains to match current list at PAL

@@ -2,6 +2,11 @@
 Changelog for package architecture_schema
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* {motion -> motions} in the skill schema
+* Contributors: Séverin Lemaignan
+
 0.6.0 (2025-06-23)
 ------------------
 * specify separately in/out/feedback parameters

@@ -2,8 +2,8 @@
 Changelog for package architecture_schema
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.6.1 (2025-09-19)
+------------------
 * {motion -> motions} in the skill schema
 * Contributors: Séverin Lemaignan
 

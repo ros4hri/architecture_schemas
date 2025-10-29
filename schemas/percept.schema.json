@@ -1,0 +1,183 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "parameter": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "The name of the parameter",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "The type of the parameter (eg. string, int, boolean)",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "A human-readable description of the parameter",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "type"
+            ]
+        }
+    },
+    "$id": "https://www.pal-robotics.com/skill.schema.json",
+    "title": "Percept",
+    "description": "A ROS 2 percept (eg sensor data, perceptual event, etc), compatible with the PAL Robotics software architecture",
+    "type": "object",
+    "properties": {
+        "id": {
+            "description": "The unique identifier for the percept. Must be a valid ROS 2 identifier.",
+            "type": "string",
+            "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        "type": {
+            "description": "Nature of the percept data model",
+            "type": "string",
+            "enum": [
+                "stream",
+                "event",
+                "query"
+            ]
+        },
+        "description": {
+            "description": "A human-readable description of what the percept represents",
+            "type": "string"
+        },
+        "interface": {
+            "description": "ROS 2 interface type of the percept",
+            "type": "string",
+            "enum": [
+                "action",
+                "service",
+                "topic",
+                "parameter"
+            ]
+        },
+        "default_interface_path": {
+            "description": "ROS 2 full qualified id of the interface. Must exist in the ROS system if the percept is available",
+            "type": "string"
+        },
+        "datatype": {
+            "description": "The ROS 2 datatype expected by the interface. Eg. sensors_msgs/CompressedImage",
+            "type": "string"
+        },
+        "parameters": {
+            "description": "The parameters requires to invoke the ROS action/service. Not applicable to topics or parameters.",
+            "type": "object",
+            "properties": {
+                "in": {
+                    "description": "Input parameters to access to percept, if any",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/parameter"
+                    }
+                },
+                "out": {
+                    "description": "Output fields of the skill, if any",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/parameter"
+                    }
+                },
+                "feedback": {
+                    "description": "Feedback fields of the skill, if any",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/parameter"
+                    }
+                }
+            }
+        },
+        "functional_domains": {
+            "description": "Functional domains that the skill belongs to",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "awareness",
+                    "communication",
+                    "interaction",
+                    "low-level",
+                    "manipulation",
+                    "management",
+                    "motions",
+                    "navigation",
+                    "reasoning",
+                    "UI",
+                    "external_bridge",
+                    "other"
+                ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "extras": {
+            "description": "Additional information about the percept, used for extension purposes",
+            "type": "object"
+        }
+    },
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "stream"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "interface": {
+                        "const": "topic"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "event"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "interface": {
+                        "const": "topic"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "type": {
+                        "const": "query"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "interface": {
+                        "enum": [
+                            "action",
+                            "service",
+                            "parameter"
+                        ]
+                    }
+                }
+            }
+        }
+    ],
+    "required": [
+        "id",
+        "type",
+        "description",
+        "interface",
+        "datatype"
+    ]
+}

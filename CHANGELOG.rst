@@ -2,8 +2,8 @@
 Changelog for package architecture_schema
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.7.0 (2025-11-03)
+------------------
 * add schema for percepts
 * Contributors: Séverin Lemaignan
 

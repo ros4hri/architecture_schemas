@@ -12,11 +12,15 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name,
-         ['schemas/skill.schema.json']),
+         [
+             'schemas/skill.schema.json',
+             'schemas/percept.schema.json',
+         ]),
     ],
     install_requires=['setuptools'],
     package_data={'': [
         'schemas/skill.schema.json',
+        'schemas/percept.schema.json',
     ]},
     zip_safe=True,
     author='Séverin Lemaignan',

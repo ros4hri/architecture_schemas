@@ -178,6 +178,7 @@
         "type",
         "description",
         "interface",
-        "datatype"
+        "datatype",
+        "default_interface_path"
     ]
 }
